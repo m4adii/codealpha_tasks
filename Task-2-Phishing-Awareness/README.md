@@ -1,28 +1,23 @@
-# CodeAlpha Task 2: Phishing Awareness Website
+# Phishing Awareness Training (CodeAlpha Task 2)
 
-An interactive web-based phishing awareness training project developed for the CodeAlpha Cyber Security Internship.
+An interactive web module that teaches how to recognise and avoid phishing attacks.
 
 ## Features
-- Learn about phishing attacks.
-- Identify common phishing warning signs.
-- Interactive phishing email simulator.
-- Social engineering awareness.
-- Five-question interactive quiz.
-- Final quiz score with feedback.
+- **Learn:** warning signs, social engineering tactics, real-world examples and best practices
+- **Spot the phish:** click the red flags in a sample scam email
+- **Quiz:** 5 questions with explanations and a final score
 
-## Technologies Used
-- HTML
-- JavaScript
-- GitHub Pages
+## Demo video
+Silent captioned video: `Phishing_Awareness_Video.mp4` (also shared on LinkedIn).
 
-## Live Demo
-https://m4adii.github.io/CodeAlpha_PhishingAwareness/
-
-## Project Video
-Phishing_Awareness_Video.mp4
+## How to run
+Open `index.html` in any web browser. No installation needed.
 
 ## Internship Details
-- Student: Muhammad Adeel
-- Domain: Cyber Security
-- Company: CodeAlpha
-- Task: 2 – Phishing Awareness
+| | |
+|---|---|
+| **Student Name** | Muhammad Adeel |
+| **Student ID** | CA/DF1/493572 |
+| **Internship Domain** | Cyber Security |
+| **Batch** | 10th December 2026 to 10th January 2027 |
+| **Company** | CodeAlpha |

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Phishing Awareness Training</title>
+<meta name="claude:search" content="Interactive phishing awareness training module. Learn the warning signs of phishing emails and fake websites, click the red flags in a sample scam email, read social engineering tactics, and take a five-question quiz. Similar to a cyber security awareness course.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef3f1;--card:#fff;--ink:#14302b;--mute:#52665f;--line:#cfdcd7;--acc:#0b6b5d;--bad:#c2331f;--badbg:#fde9e5;--ok:#1d7a3f;--okbg:#e2f4e8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1c19;--card:#182a26;--ink:#e6f1ed;--mute:#9db3ab;--line:#2c443e;--acc:#4fd1b9;--bad:#ff8d7a;--badbg:#3b1e19;--ok:#6fdc97;--okbg:#17352a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1c19;--card:#182a26;--ink:#e6f1ed;--mute:#9db3ab;--line:#2c443e;--acc:#4fd1b9;--bad:#ff8d7a;--badbg:#3b1e19;--ok:#6fdc97;--okbg:#17352a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Figtree,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 18px 60px}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2rem,6vw,3.1rem);font-weight:700}
+h2{font-size:1.6rem}h3{font-size:1.15rem}
+p{margin:.3em 0 1em;max-width:62ch}
+.lead{color:var(--mute);font-size:1.1rem}
+nav{display:flex;gap:8px;margin:22px 0 28px;flex-wrap:wrap}
+nav button,.btn{font:600 .95rem Figtree,sans-serif;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+nav button[aria-selected=true],.btn{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+section[hidden]{display:none}
+.box{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:14px}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.tag{display:inline-block;font-weight:600;font-size:.85rem;color:var(--bad);margin-bottom:4px}
+/* mail simulator */
+.mail{background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0}
+.mh{padding:14px 18px;border-bottom:1px solid var(--line);font-size:.95rem}
+.mb{padding:18px}
+.hot{all:unset;cursor:pointer;border-bottom:2px dashed var(--mute);padding:0 1px}
+.hot:hover,.hot:focus-visible{background:var(--badbg);outline:none}
+.hot.found{border-bottom:2px solid var(--bad);background:var(--badbg);color:var(--bad)}
+.att{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:6px 10px;margin-top:6px}
+#note{min-height:3.4em;background:var(--okbg);border-radius:8px;padding:10px 14px;margin:10px 0;color:var(--ink)}
+.prog{font-weight:600;color:var(--acc)}
+/* quiz */
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:12px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:500 1rem Figtree,sans-serif;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.why{margin-top:10px;color:var(--mute)}
+footer{color:var(--mute);font-size:.9rem;margin-top:40px}
+</style>
+</head>
+<body>
+<main>
+<h1>Don’t take the bait: a phishing awareness course</h1>
+<p class="lead">Phishing is when an attacker pretends to be someone you trust to steal passwords, money or access. About 15 minutes: learn the signs, practise on a fake email, then take the quiz.</p>
+<nav role="tablist">
+<button role="tab" data-t="learn" aria-selected="true">Learn</button>
+<button role="tab" data-t="spot" aria-selected="false">Spot the phish</button>
+<button role="tab" data-t="quiz" aria-selected="false">Quiz</button>
+</nav>
+
+<section id="learn">
+<h2>How phishing works</h2>
+<div class="box"><p>The attacker sends a message (email, SMS, call or chat) that looks real, creates pressure, and asks you to click a link, open a file or share a secret. The link leads to a fake login page that copies your details.</p></div>
+
+<h2>Warning signs</h2>
+<div class="grid">
+<div class="box"><h3>Strange sender</h3><p>The display name says “PayPal” but the address is support@paypa1-secure.com. Check the domain, not the name.</p></div>
+<div class="box"><h3>Urgency or threats</h3><p>“Your account will be closed in 24 hours.” Panic makes people skip thinking.</p></div>
+<div class="box"><h3>Generic greeting</h3><p>“Dear customer” instead of your name. Real companies usually know who you are.</p></div>
+<div class="box"><h3>Suspicious links</h3><p>Hover before you click. If the address does not match the company’s real site, do not open it.</p></div>
+<div class="box"><h3>Unexpected attachments</h3><p>Invoices, “resumes” and ZIP files you did not ask for often carry malware.</p></div>
+<div class="box"><h3>Fake websites</h3><p>Look for misspellings in the URL (g00gle.com), odd endings, and login pages you reached from a message instead of typing the address.</p></div>
+</div>
+
+<h2>Social engineering tactics</h2>
+<div class="box"><span class="tag">Authority</span><p>“This is the CEO, send the gift cards now.” People obey bosses, banks and police.</p></div>
+<div class="box"><span class="tag">Urgency and fear</span><p>Deadlines, locked accounts and “suspicious login” alerts push you to act first and think later.</p></div>
+<div class="box"><span class="tag">Greed and curiosity</span><p>Prizes, refunds, “see who viewed your profile.” If it feels too good, it is bait.</p></div>
+<div class="box"><span class="tag">Trust and helpfulness</span><p>Attackers pose as IT support or a colleague asking for a quick favour or a password.</p></div>
+
+<h2>Real-world examples</h2>
+<div class="box"><h3>Google and Facebook invoice scam (2013 to 2015)</h3><p>A criminal sent fake invoices from a company that looked like a real hardware supplier. Both tech giants paid out more than 100 million dollars in total before the fraud was found.</p></div>
+<div class="box"><h3>Twitter hack (2020)</h3><p>Attackers phoned employees pretending to be internal IT, got access to internal tools and took over high-profile accounts.</p></div>
+<div class="box"><h3>Courier and bank SMS (smishing)</h3><p>“Your parcel is held, pay a small fee” or “your bank account is blocked, verify here.” The link opens a fake page that collects card and OTP details.</p></div>
+
+<h2>Best practices</h2>
+<div class="box">
+<p><b>Pause.</b> Urgency is the attacker’s main tool.</p>
+<p><b>Verify.</b> Contact the company using the website or number you already know, not the one in the message.</p>
+<p><b>Turn on two-factor authentication,</b> and never share an OTP with anyone.</p>
+<p><b>Use a password manager.</b> It will not fill in a password on a fake domain.</p>
+<p><b>Keep software updated</b> and report suspicious emails to your IT or security team.</p>
+<p><b>Clicked by mistake?</b> Change the password, tell your security team, and watch your accounts.</p>
+</div>
+<button class="btn" data-go="spot">Practise on a fake email</button>
+</section>
+
+<section id="spot" hidden>
+<h2>Spot the phish</h2>
+<p>This email has 5 red flags. Click the dashed parts you think are suspicious.</p>
+<p class="prog" id="prog" aria-live="polite">Found 0 of 5</p>
+<div class="mail">
+<div class="mh"><b>From:</b> <button class="hot" data-i="0">PayPal Support &lt;service@paypa1-secure-login.com&gt;</button><br><b>To:</b> undisclosed-recipients<br><b>Subject:</b> <button class="hot" data-i="1">URGENT: Your account will be suspended in 24 hours!</button></div>
+<div class="mb">
+<p><button class="hot" data-i="2">Dear Customer,</button></p>
+<p>We noticed unusual activity on your account. To keep your account active you must confirm your details now.</p>
+<p><button class="hot" data-i="3">http://paypal.com.verify-account.xyz/login</button></p>
+<p>See the attached form for your records.</p>
+<div class="att"><button class="hot" data-i="4">Account_Details.zip (2 MB)</button></div>
+</div></div>
+<div id="note">Tap a part of the email to see why it matters.</div>
+<button class="btn" data-go="quiz">Go to the quiz</button>
+</section>
+
+<section id="quiz" hidden>
+<h2>Quiz</h2>
+<div id="qbox"></div>
+</section>
+
+<footer>Made for CodeAlpha Cyber Security Internship, Task 2.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+function show(t){document.querySelectorAll('section').forEach(s=>s.hidden=s.id!==t);
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));window.scrollTo(0,0)}
+document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+const why=[
+`Look-alike domain: “paypa1” uses the number 1 instead of the letter l. The display name looks real, but the address is not PayPal’s.`,
+`Urgency and threat. Attackers rush you so you skip checking. Real companies rarely suspend accounts in 24 hours by email.`,
+`Generic greeting. A real provider normally uses your name, and the message went to hidden recipients, so it was mass-mailed.`,
+`Fake link: the real domain is the part before the first single slash, which here is verify-account.xyz, not paypal.com. It is also not HTTPS.`,
+`Unexpected ZIP attachment. A legitimate service will not send account forms as a ZIP, which often hides malware.`];
+const found=new Set();
+document.querySelectorAll('.hot').forEach(h=>h.onclick=()=>{
+const i=+h.dataset.i;h.classList.add('found');found.add(i);
+$('#note').textContent=why[i];
+$('#prog').textContent='Found '+found.size+' of 5'+(found.size===5?'. Well done, you spotted them all!':'')});
+
+const Q=[
+{q:`You get an email from “Bank Support” saying your account is locked and you must log in through the link. What is the best action?`,
+o:[`Click the link and log in quickly`,`Open the bank’s official website or app by typing the address yourself`,`Reply to the email with your details`,`Forward it to friends as a warning`],a:1,
+e:`Never use the link in an unexpected message. Go to the official site or call the number on your card.`},
+{q:`Which of these web addresses is most likely a fake?`,
+o:[`https://accounts.google.com`,`https://www.amazon.com`,`https://amazon.com.account-verify.net`,`https://github.com`],a:2,
+e:`The real domain is account-verify.net. “amazon.com” is only a subdomain name placed in front to fool you.`},
+{q:`A caller says they are from IT support and asks for the OTP sent to your phone to “fix your account”. You should:`,
+o:[`Give it, since IT support is trusted`,`Give half of it`,`Refuse, hang up and contact IT through a known channel`,`Ask them to send it by email`],a:2,
+e:`OTPs are secrets meant only for you. No real support team needs them. This is a social engineering attack using authority.`},
+{q:`Which is a classic sign of a phishing email?`,
+o:[`It uses your full name and mentions a recent purchase you made`,`It creates urgency and asks you to act immediately`,`It comes from a known colleague and matches your ongoing project`,`It has no links or attachments`],a:1,
+e:`Urgency and pressure are the most common tricks, because stressed people check less.`},
+{q:`You realise you entered your password on a fake page. What should you do first?`,
+o:[`Nothing, it is probably fine`,`Restart your computer`,`Change the password right away, enable 2FA and report it`,`Delete the email and forget about it`],a:2,
+e:`Speed matters. Change the password (and any account that reuses it), turn on 2FA and tell your security team.`}];
+let qi=0,score=0;
+function render(){
+const box=$('#qbox');
+if(qi>=Q.length){box.innerHTML=`<div class="box"><h3>You scored ${score} out of ${Q.length}</h3><p>${score>=4?'Great work. You are well prepared to spot phishing.':'Good start. Review the Learn tab and try again.'}</p><button class="btn" id="again">Try again</button></div>`;
+$('#again').onclick=()=>{qi=0;score=0;render()};return}
+const c=Q[qi];
+box.innerHTML=`<p class="prog">Question ${qi+1} of ${Q.length}</p><div class="box"><h3>${c.q}</h3>${c.o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}<div class="why" id="why"></div></div>`;
+box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+const i=+b.dataset.i;
+box.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.i===c.a)x.classList.add('right')});
+if(i===c.a)score++;else b.classList.add('wrong');
+$('#why').innerHTML=`<p>${i===c.a?'Correct. ':'Not quite. '}${c.e}</p><button class="btn" id="next">${qi===Q.length-1?'See score':'Next question'}</button>`;
+$('#next').onclick=()=>{qi++;render()}})}
+render();
+</script>
+</body>
+</html>
